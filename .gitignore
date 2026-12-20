@@ -1,0 +1,6 @@
+/target
+# Vaults and device secrets made while testing.
+*.sejf
+*.sejf.*
+# Local notes for Claude Code.
+/CLAUDE.md

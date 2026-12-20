@@ -1,0 +1,15 @@
+Passwords and keys could be written to disk swap and remain there after sejf exits.
+Do one of these:
+1. Allow locked memory. For PAM login sessions, set the limit for your user:
+  printf '%s - memlock unlimited\n' "$(id -un)" | sudo tee "/etc/security/limits.d/90-sejf-$(id -u).conf"
+For systemd-launched terminals, also configure your user manager:
+  sudo systemctl edit "user@$(id -u).service"
+  Enter these two lines in the override:
+    [Service]
+    LimitMEMLOCK=infinity
+  Then add these two lines to ~/.config/systemd/user.conf (create it if needed):
+    [Manager]
+    DefaultLimitMEMLOCK=infinity
+Log out of all sessions and log in again (or reboot). In the terminal, check that ulimit -l prints unlimited.
+2. Use RAM-only zram or disable each disk swap with sudo swapoff <device-or-file>
+after checking available RAM, and disable its /etc/fstab entry or swap unit for future boots.

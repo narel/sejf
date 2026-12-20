@@ -1,0 +1,4 @@
+# The data key is one per process (see secret.rs), so tests that open
+# vaults cannot run in parallel.
+[env]
+RUST_TEST_THREADS = "1"

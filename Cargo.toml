@@ -1,0 +1,31 @@
+[package]
+name = "sejf"
+version = "0.2.2"
+edition = "2024"
+description = "A password manager for the terminal that works like a filesystem"
+license = "GPL-3.0-only"
+repository = "https://github.com/narel/sejf"
+keywords = ["password-manager", "cli", "terminal", "encryption", "security"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+argon2 = { version = "0.6", features = ["zeroize"] }
+blake2 = { version = "0.11", features = ["zeroize"] }
+base64ct = { version = "1", features = ["alloc"] }
+chacha20poly1305 = { version = "0.11", features = ["zeroize"] }
+crossterm = "0.29.0"
+getrandom = "0.4"
+libc = "0.2.191"
+# chacha20poly1305 does not turn on key wiping in poly1305 itself.
+poly1305 = { version = "0.9", features = ["zeroize"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+unicode-width = "0.2.3"
+zeroize = { version = "1.9.2", features = ["derive"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+dbus = "0.9"
+
+[profile.release]
+# Integer overflow in a parser must stop the program, not wrap.
+overflow-checks = true
